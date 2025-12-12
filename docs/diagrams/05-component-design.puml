@@ -1,0 +1,41 @@
+@startuml component_design
+
+title CertProof - Component Design
+
+package "Frontend" {
+  [Landing Page] as landing
+  [Upload Form] as upload
+  [Proof Display] as proof
+  [Dashboard] as dashboard
+}
+
+package "Backend API" {
+  [POST /api/certifications] as api_create
+  [GET /api/proofs] as api_get
+  [GET /api/stats] as api_stats
+}
+
+package "Services" {
+  [CertificationService] as cert_svc
+  [QRCodeService] as qr_svc
+  [CardGeneratorService] as card_svc
+  [StorageService] as storage_svc
+}
+
+database "Azure Storage" {
+  [Blob Storage] as blob
+  [Table Storage] as table
+}
+
+landing --> upload
+upload --> api_create
+api_create --> cert_svc
+api_create --> qr_svc
+api_create --> card_svc
+cert_svc --> storage_svc
+storage_svc --> blob
+storage_svc --> table
+api_get --> storage_svc
+proof --> api_get
+
+@enduml

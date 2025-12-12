@@ -1,0 +1,63 @@
+@startuml sequence_upload
+!theme cerulean-outline
+
+title **CertProof - Upload & Generate Proof Flow**
+
+actor User as user
+participant "Frontend\n(Static Web App)" as frontend
+participant "Flask API\n(App Service)" as api
+participant "QR Generator" as qr
+participant "Card Generator" as card
+database "Blob Storage" as blob
+database "Table Storage" as table
+
+== Upload Certification ==
+
+user -> frontend : Upload cert image/PDF\nEnter cert details
+activate frontend
+
+frontend -> api : POST /api/certifications\n{name, cert_type, cert_id, image}
+activate api
+
+api -> api : Validate input\nGenerate unique proof_id
+
+api -> blob : Upload original image\ncontainer: cert-images/{proof_id}
+activate blob
+blob --> api : Image URL
+deactivate blob
+
+api -> qr : Generate QR code\nwith proof URL
+activate qr
+qr --> api : QR code image
+deactivate qr
+
+api -> card : Generate proof card\n(Name, Cert, QR, Date)
+activate card
+card --> api : Proof card image
+deactivate card
+
+api -> blob : Upload proof card\ncontainer: proof-cards/{proof_id}
+activate blob
+blob --> api : Card URL
+deactivate blob
+
+api -> table : Insert record\n{proof_id, name, cert_type,\ncreated_at, view_count: 0}
+activate table
+table --> api : Success
+deactivate table
+
+api --> frontend : 201 Created\n{proof_id, proof_url, card_url}
+deactivate api
+
+frontend --> user : Show proof card\n+ shareable link\n+ download button
+deactivate frontend
+
+note over user, table
+  **AZ-900 Concepts Demonstrated:**
+  - Blob Storage (unstructured data)
+  - Table Storage (NoSQL, key-value)
+  - App Service (compute)
+  - HTTPS endpoints (security)
+end note
+
+@enduml

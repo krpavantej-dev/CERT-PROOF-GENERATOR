@@ -1,0 +1,47 @@
+@startuml results_metrics
+
+title CertProof - Success Metrics
+
+rectangle "Technical Metrics" {
+  rectangle "Performance" {
+    (API Response < 500ms)
+    (Page Load < 2s)
+    (Uptime 99.9%)
+  }
+  
+  rectangle "Cost" {
+    (Budget $100)
+    (Actual < $5)
+    (95% Savings)
+  }
+  
+  rectangle "Quality" {
+    (Test Coverage > 80%)
+    (Zero Lint Errors)
+    (Security Scan Pass)
+  }
+}
+
+rectangle "Business Metrics" {
+  rectangle "Adoption" {
+    (Proofs Created)
+    (Unique Users)
+    (Proof Views)
+  }
+  
+  rectangle "LinkedIn Impact" {
+    (Live Demo Link)
+    (GitHub Stars)
+    (Post Impressions)
+  }
+}
+
+rectangle "AZ-900 Skills Proven" {
+  (App Service)
+  (Blob Storage)
+  (Table Storage)
+  (CI/CD Pipeline)
+  (Security Best Practices)
+}
+
+@enduml

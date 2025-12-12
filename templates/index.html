@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertProof - Verify Your Certifications</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">🛡️</span>
+            <span class="brand-name">CertProof</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link active">Home</a>
+            <a href="/upload" class="nav-link">Create Proof</a>
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span id="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Prove Your Certifications.<br><span class="highlight">Beyond Just Theory.</span></h1>
+                <p class="hero-subtitle">
+                    Anyone can claim certifications on LinkedIn. 
+                    CertProof generates verifiable proof cards with QR codes 
+                    that recruiters can scan to verify your skills instantly.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/upload" class="btn btn-primary btn-large">Create Your Proof</a>
+                    <a href="#how-it-works" class="btn btn-secondary btn-large">How It Works</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="proof-card-preview">
+                    <div class="card-header">CERTIFICATION PROOF</div>
+                    <div class="card-body">
+                        <div class="verified-badge">✓ VERIFIED</div>
+                        <div class="card-name">Your Name Here</div>
+                        <div class="card-cert">Microsoft Azure - AZ-900</div>
+                        <div class="card-qr">📱</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="total-proofs">0</span>
+                <span class="stat-label">Proofs Created</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="total-views">0</span>
+                <span class="stat-label">Total Views</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Free Forever</span>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="how-it-works">
+            <h2>How It Works</h2>
+            <p class="section-subtitle">Create verifiable proof for your certifications in 4 simple steps</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <span class="step-icon">📝</span>
+                    <h3>Enter Details</h3>
+                    <p>Add your certification name, provider, credential ID, and LinkedIn verification link</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <span class="step-icon">🎨</span>
+                    <h3>Generate Proof</h3>
+                    <p>We create a beautiful proof card with embedded QR code for instant verification</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <span class="step-icon">🔗</span>
+                    <h3>Share Anywhere</h3>
+                    <p>Get a unique link for LinkedIn, resume, portfolio, or business cards</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <span class="step-icon">📊</span>
+                    <h3>Track Views</h3>
+                    <p>See real-time analytics on how many recruiters verified your certification</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Supported Certifications -->
+        <section class="certifications">
+            <h2>Supported Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <span class="cert-logo">☁️</span>
+                    <span class="cert-name">Microsoft Azure</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-logo">🔷</span>
+                    <span class="cert-name">Google Cloud</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-logo">🔶</span>
+                    <span class="cert-name">AWS</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-logo">🐙</span>
+                    <span class="cert-name">GitHub</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-logo">🐧</span>
+                    <span class="cert-name">Linux Foundation</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-logo">☁️</span>
+                    <span class="cert-name">Salesforce</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-logo">🗄️</span>
+                    <span class="cert-name">Oracle</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-logo">📊</span>
+                    <span class="cert-name">PingCAP TiDB</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="how-it-works" style="background: var(--bg-secondary);">
+            <h2>Why Use CertProof?</h2>
+            <p class="section-subtitle">More than just a badge - it's verifiable proof</p>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-icon">🔐</span>
+                    <h3>Unique Proof IDs</h3>
+                    <p>Every certification gets a unique 8-character proof ID that can't be faked</p>
+                </div>
+                <div class="step">
+                    <span class="step-icon">💼</span>
+                    <h3>LinkedIn Integration</h3>
+                    <p>Link directly to your LinkedIn credential for instant verification</p>
+                </div>
+                <div class="step">
+                    <span class="step-icon">📱</span>
+                    <h3>QR Code Access</h3>
+                    <p>Recruiters can scan the QR code to verify your credentials in seconds</p>
+                </div>
+                <div class="step">
+                    <span class="step-icon">📥</span>
+                    <h3>Download Options</h3>
+                    <p>Download as PNG or PDF for use in presentations, portfolios, and resumes</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <h2>Ready to Prove Your Skills?</h2>
+            <p>Create your first certification proof in under 60 seconds. No signup required.</p>
+            <a href="/upload" class="btn btn-primary btn-large">Get Started - It's Free</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo">🛡️</span>
+                <span>CertProof</span>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="/api/health">API Status</a>
+            </div>
+            <div class="footer-note">
+                Built with ❤️ on Azure | AZ-900 Showcase Project
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme handling
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-icon');
+            icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        // Fetch and display stats with animation
+        fetch('/api/stats')
+            .then(res => res.json())
+            .then(data => {
+                animateNumber('total-proofs', data.total_proofs);
+                animateNumber('total-views', data.total_views);
+            })
+            .catch(() => {
+                document.getElementById('total-proofs').textContent = '0';
+                document.getElementById('total-views').textContent = '0';
+            });
+
+        function animateNumber(elementId, target) {
+            const element = document.getElementById(elementId);
+            const duration = 1000;
+            const start = 0;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                element.textContent = Math.floor(start + (target - start) * easeOut);
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+    </script>
+</body>
+</html>

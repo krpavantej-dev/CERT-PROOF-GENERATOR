@@ -1,0 +1,71 @@
+@startuml architecture
+!theme cerulean-outline
+
+skinparam backgroundColor white
+skinparam componentStyle rectangle
+
+title **CertProof Generator - System Architecture**\n(Azure AZ-900 Services)
+
+actor "User" as user
+cloud "Internet" as internet
+
+package "Azure Cloud (Student Account - $100)" {
+    
+    package "Frontend (Static Web App - Free)" {
+        component [Static Website\nHTML/CSS/JS] as frontend
+    }
+    
+    package "Backend (App Service - F1 Free)" {
+        component [Flask API\nPython 3.11] as api
+        component [QR Generator\nqrcode library] as qr
+        component [Card Generator\nPillow library] as card
+    }
+    
+    package "Storage (Free Tier)" {
+        database "Blob Storage\n(Cert Images,\nProof Cards)" as blob
+        database "Table Storage\n(Cert Records,\nView Counts)" as table
+    }
+    
+    package "Security (Free)" {
+        component [Managed Identity] as identity
+        component [HTTPS/TLS] as tls
+    }
+}
+
+package "External Services (Free)" {
+    component [GitHub Actions\nCI/CD Pipeline] as github
+}
+
+user --> internet
+internet --> tls
+tls --> frontend
+frontend --> api : REST API
+api --> qr : Generate QR
+api --> card : Generate Card
+api --> blob : Store/Retrieve Images
+api --> table : CRUD Operations
+github --> api : Deploy
+
+note right of blob
+  **AZ-900 Concepts:**
+  - Storage redundancy (LRS)
+  - Access tiers (Hot)
+  - Blob types (Block)
+end note
+
+note right of api
+  **AZ-900 Concepts:**
+  - PaaS vs IaaS
+  - App Service Plans
+  - Scaling options
+end note
+
+note bottom of table
+  **Estimated Cost:**
+  App Service F1: $0
+  Blob (5GB): $0
+  Table Storage: $0.05
+  **Total: < $1/month**
+end note
+
+@enduml

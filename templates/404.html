@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Found - CertProof</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">🛡️</span>
+            <span class="brand-name">CertProof</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/upload" class="nav-link">Create Proof</a>
+        </div>
+    </nav>
+
+    <main class="error-page">
+        <div class="error-container">
+            <div class="error-code">404</div>
+            <h1>{{ message or 'Page Not Found' }}</h1>
+            <p>The proof you're looking for doesn't exist or has been removed.</p>
+            <a href="/" class="btn btn-primary">Go Home</a>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+@startuml az900_mapping
+
+title AZ-900 Exam Topics Mapping
+
+rectangle "Domain 1: Cloud Concepts (25-30%)" as d1 {
+  (Shared Responsibility Model)
+  (Public Cloud Benefits)
+  (High Availability)
+  (Scalability)
+  (Cost Efficiency)
+}
+
+rectangle "Domain 2: Azure Architecture (35-40%)" as d2 {
+  (Regions and Availability)
+  (Resource Groups)
+  (App Service - PaaS)
+  (Blob Storage)
+  (Table Storage)
+}
+
+rectangle "Domain 3: Management (30-35%)" as d3 {
+  (Cost Management)
+  (Azure Portal)
+  (Azure CLI)
+  (Tags and Organization)
+  (RBAC)
+}
+
+rectangle "CertProof Project" as proj {
+  (Flask Web App)
+  (Azure App Service)
+  (Azure Storage Account)
+  (GitHub Actions CI/CD)
+  (Managed Identity)
+}
+
+d1 --> proj : Demonstrates
+d2 --> proj : Implements
+d3 --> proj : Applies
+
+note bottom of proj
+  15+ AZ-900 concepts
+  demonstrated in one project
+end note
+
+@enduml

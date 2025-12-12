@@ -1,0 +1,57 @@
+@startuml sequence_verify
+!theme cerulean-outline
+
+title **CertProof - View & Verify Proof Flow**
+
+actor "Recruiter/Viewer" as viewer
+participant "Frontend\n(Proof Page)" as frontend
+participant "Flask API\n(App Service)" as api
+database "Table Storage" as table
+database "Blob Storage" as blob
+
+== View Certification Proof ==
+
+viewer -> frontend : Visit proof URL\ncertproof.azurewebsites.net/proof/{proof_id}
+activate frontend
+
+frontend -> api : GET /api/proofs/{proof_id}
+activate api
+
+api -> table : Query by proof_id
+activate table
+table --> api : {name, cert_type, cert_id,\ncreated_at, view_count}
+deactivate table
+
+api -> table : UPDATE view_count + 1
+activate table
+table --> api : Updated
+deactivate table
+
+api -> blob : Get proof card URL\ncontainer: proof-cards/{proof_id}
+activate blob
+blob --> api : Signed URL (temporary)
+deactivate blob
+
+api --> frontend : 200 OK\n{proof_data, card_url, view_count}
+deactivate api
+
+frontend --> viewer : Display proof card\n+ verification badge\n+ "Viewed X times"
+deactivate frontend
+
+== Optional: Download Proof ==
+
+viewer -> frontend : Click "Download Card"
+frontend -> blob : GET proof card image
+blob --> frontend : Image binary
+frontend --> viewer : Download proof-card.png
+
+note over viewer, blob
+  **Trust Indicators Shown:**
+  ✓ Certification name & type
+  ✓ Date uploaded
+  ✓ View count (social proof)
+  ✓ QR code links back to verify page
+  ✓ Unique proof ID
+end note
+
+@enduml

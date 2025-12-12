@@ -1,0 +1,41 @@
+@startuml project_plan
+
+title CertProof Generator - Project Plan
+
+rectangle "Phase 1: Planning" {
+  (Requirements Analysis)
+  (Architecture Design)
+  (PlantUML Diagrams)
+}
+
+rectangle "Phase 2: Development" {
+  (Backend API Flask)
+  (Frontend UI)
+  (QR Code Generation)
+  (Proof Card Generator)
+}
+
+rectangle "Phase 3: Azure" {
+  (Azure Blob Storage)
+  (Azure Table Storage)
+  (Azure App Service)
+}
+
+rectangle "Phase 4: CI/CD" {
+  (GitHub Actions)
+  (Unit Tests)
+  (Integration Tests)
+}
+
+rectangle "Phase 5: Launch" {
+  (Documentation)
+  (LinkedIn Post)
+  (Go Live)
+}
+
+"Phase 1: Planning" --> "Phase 2: Development"
+"Phase 2: Development" --> "Phase 3: Azure"
+"Phase 3: Azure" --> "Phase 4: CI/CD"
+"Phase 4: CI/CD" --> "Phase 5: Launch"
+
+@enduml

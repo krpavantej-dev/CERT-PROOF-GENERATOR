@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CertProof</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">🛡️</span>
+            <span class="brand-name">CertProof</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/upload" class="nav-link">Create Proof</a>
+            <a href="/dashboard" class="nav-link active">Dashboard</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span id="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="dashboard-page">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Your Certifications</h1>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                        {% if certifications %}
+                        {{ certifications|length }} proof{% if certifications|length != 1 %}s{% endif %} created
+                        {% else %}
+                        No proofs created yet
+                        {% endif %}
+                    </p>
+                </div>
+                <a href="/upload" class="btn btn-primary">✨ Add New</a>
+            </div>
+
+            {% if certifications %}
+            <div class="cert-list">
+                {% for proof_id, cert in certifications.items() %}
+                <div class="cert-card">
+                    <div class="cert-card-header">
+                        <span class="cert-type-badge">{{ cert.cert_type }}</span>
+                        <span class="cert-views">👁️ {{ cert.view_count }} views</span>
+                    </div>
+                    <div class="cert-card-body">
+                        <h3>{{ cert.cert_name }}</h3>
+                        <p class="cert-owner">{{ cert.owner_name }}</p>
+                        {% if cert.cert_id and cert.cert_id != 'N/A' %}
+                        <p class="cert-id">ID: {{ cert.cert_id }}</p>
+                        {% endif %}
+                        {% if cert.skills and cert.skills|length > 0 %}
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem;">
+                            {% for skill in cert.skills[:3] %}
+                            <span style="background: var(--bg-color); padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-secondary);">{{ skill }}</span>
+                            {% endfor %}
+                            {% if cert.skills|length > 3 %}
+                            <span style="background: var(--bg-color); padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-muted);">+{{ cert.skills|length - 3 }} more</span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="cert-card-footer">
+                        <a href="/proof/{{ proof_id }}" class="btn btn-primary btn-small">👁️ View</a>
+                        <a href="/api/proofs/{{ proof_id }}/card" class="btn btn-secondary btn-small" download>📥 PNG</a>
+                        <a href="/api/proofs/{{ proof_id }}/pdf" class="btn btn-secondary btn-small" download>📄 PDF</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📜</div>
+                <h2>No certifications yet</h2>
+                <p>Create your first certification proof to get started and showcase your skills!</p>
+                <a href="/upload" class="btn btn-primary btn-large">✨ Create Your First Proof</a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo">🛡️</span>
+                <span>CertProof</span>
+            </div>
+            <div class="footer-note">
+                Built with ❤️ on Azure | AZ-900 Showcase Project
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme handling
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-icon');
+            icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+    </script>
+</body>
+</html>

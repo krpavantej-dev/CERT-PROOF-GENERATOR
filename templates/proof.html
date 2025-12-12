@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ cert.cert_name }} - CertProof</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    
+    <!-- Open Graph for LinkedIn sharing -->
+    <meta property="og:title" content="{{ cert.owner_name }} - {{ cert.cert_name }}">
+    <meta property="og:description" content="Verified certification proof for {{ cert.cert_type }} - {{ cert.cert_name }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ cert.owner_name }} - {{ cert.cert_name }}">
+    <meta name="twitter:description" content="Verified certification proof for {{ cert.cert_type }}">
+</head>
+<body class="proof-page-body">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">🛡️</span>
+            <span class="brand-name">CertProof</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/upload" class="nav-link">Create Proof</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span id="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="proof-page">
+        <div class="proof-container">
+            <!-- Verification Badge -->
+            <div class="verification-header">
+                {% if is_expired %}
+                <div class="verified-badge-large" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 100%); border-color: #ef4444; color: #ef4444;">
+                    <span class="check-icon" style="background: #ef4444;">⚠</span>
+                    <span class="verified-text">Expired Certification</span>
+                </div>
+                {% else %}
+                <div class="verified-badge-large">
+                    <span class="check-icon">✓</span>
+                    <span class="verified-text">Verified Certification</span>
+                </div>
+                {% endif %}
+                <div class="view-count">
+                    <span class="eye-icon">👁️</span>
+                    <span>Viewed {{ cert.view_count }} times</span>
+                </div>
+            </div>
+
+            <!-- Proof Card -->
+            <div class="proof-card-display">
+                <div class="card-header-display">
+                    <span>CERTIFICATION PROOF</span>
+                    <span class="proof-id">ID: {{ proof_id }}</span>
+                </div>
+                
+                <div class="card-body-display">
+                    <div class="owner-name">{{ cert.owner_name }}</div>
+                    
+                    <div class="cert-details">
+                        <div class="detail-group">
+                            <label>Certification</label>
+                            <span>{{ cert.cert_type }} - {{ cert.cert_name }}</span>
+                        </div>
+                        
+                        {% if cert.cert_id and cert.cert_id != 'N/A' %}
+                        <div class="detail-group">
+                            <label>Credential ID</label>
+                            <span style="font-family: 'JetBrains Mono', monospace;">{{ cert.cert_id }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if cert.issue_date and cert.issue_date != 'N/A' %}
+                        <div class="detail-group">
+                            <label>Issue Date</label>
+                            <span>{{ cert.issue_date }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if cert.expiry_date and cert.expiry_date != 'N/A' %}
+                        <div class="detail-group">
+                            <label>Expiry Date</label>
+                            <span {% if is_expired %}style="color: #ef4444; font-weight: 600;"{% endif %}>
+                                {{ cert.expiry_date }}{% if is_expired %} (Expired){% endif %}
+                            </span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if cert.linkedin_url %}
+                        <div class="detail-group">
+                            <label>LinkedIn Verification</label>
+                            <a href="{{ cert.linkedin_url }}" target="_blank" rel="noopener noreferrer">
+                                🔗 Verify on LinkedIn →
+                            </a>
+                        </div>
+                        {% endif %}
+                        
+                        {% if cert.skills and cert.skills|length > 0 %}
+                        <div class="detail-group">
+                            <label>Skills Validated</label>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem;">
+                                {% for skill in cert.skills %}
+                                <span style="background: var(--bg-secondary); padding: 0.35rem 0.75rem; border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 500;">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="detail-group">
+                            <label>Proof Created</label>
+                            <span>{{ cert.created_at[:10] }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="proof-actions">
+                <a href="/api/proofs/{{ proof_id }}/card" class="btn btn-primary" download>
+                    📥 Download PNG
+                </a>
+                <a href="/api/proofs/{{ proof_id }}/pdf" class="btn btn-secondary" download>
+                    📄 Download PDF
+                </a>
+                <button class="btn btn-secondary" onclick="shareProof()">
+                    🔗 Share Link
+                </button>
+                <button class="btn btn-secondary" onclick="shareLinkedIn()">
+                    💼 Share on LinkedIn
+                </button>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="trust-indicators">
+                <h3>Trust Indicators</h3>
+                <div class="indicators-grid">
+                    <div class="indicator">
+                        <span class="indicator-icon">🔒</span>
+                        <span class="indicator-text">Unique proof ID</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-icon">📊</span>
+                        <span class="indicator-text">View tracking enabled</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-icon">📱</span>
+                        <span class="indicator-text">QR code verification</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-icon">☁️</span>
+                        <span class="indicator-text">Hosted on Azure</span>
+                    </div>
+                    {% if cert.linkedin_url %}
+                    <div class="indicator">
+                        <span class="indicator-icon">💼</span>
+                        <span class="indicator-text">LinkedIn verified</span>
+                    </div>
+                    {% endif %}
+                    {% if cert.expiry_date and cert.expiry_date != 'N/A' and not is_expired %}
+                    <div class="indicator">
+                        <span class="indicator-icon">✅</span>
+                        <span class="indicator-text">Currently valid</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo">🛡️</span>
+                <span>CertProof</span>
+            </div>
+            <div class="footer-note">
+                Built with ❤️ on Azure | AZ-900 Showcase Project
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme handling
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-icon');
+            icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `<span>${type === 'success' ? '✓' : '⚠️'}</span> ${message}`;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function shareProof() {
+            const url = window.location.href;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '{{ cert.owner_name }} - {{ cert.cert_name }}',
+                    text: 'Check out my verified certification proof!',
+                    url: url
+                });
+            } else {
+                navigator.clipboard.writeText(url).then(() => {
+                    showToast('Link copied to clipboard!');
+                }).catch(() => {
+                    // Fallback for older browsers
+                    const input = document.createElement('input');
+                    input.value = url;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(input);
+                    showToast('Link copied to clipboard!');
+                });
+            }
+        }
+
+        function shareLinkedIn() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'width=600,height=400');
+        }
+    </script>
+</body>
+</html>

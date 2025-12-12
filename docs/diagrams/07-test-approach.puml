@@ -1,0 +1,41 @@
+@startuml test_approach
+
+title CertProof - Test Approach
+
+package "Unit Tests" {
+  [test_certification_service.py]
+  [test_qr_service.py]
+  [test_card_service.py]
+  [test_storage_service.py]
+}
+
+package "Integration Tests" {
+  [test_api_endpoints.py]
+  [test_azure_storage.py]
+}
+
+package "E2E Tests" {
+  [test_full_flow.py]
+}
+
+note right of "Unit Tests"
+  Coverage Target: >80%
+  Framework: pytest
+end note
+
+note right of "Integration Tests"
+  Coverage Target: >70%
+  Environment: Azure Emulator
+end note
+
+note right of "E2E Tests"
+  Critical user paths
+  Real Azure staging
+end note
+
+[test_certification_service.py] --> [test_api_endpoints.py]
+[test_qr_service.py] --> [test_api_endpoints.py]
+[test_api_endpoints.py] --> [test_full_flow.py]
+[test_azure_storage.py] --> [test_full_flow.py]
+
+@enduml

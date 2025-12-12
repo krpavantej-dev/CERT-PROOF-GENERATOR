@@ -1,0 +1,181 @@
+================================================================================
+Azure Deployment Commands - CertProof Generator
+Deployed to: Central India (centralindia)
+Date: December 2025
+================================================================================
+
+1. CHECK AZURE CLI VERSION
+   Command: az --version
+   Purpose: Verify Azure CLI is installed and check version
+
+2. CHECK AZURE LOGIN STATUS
+   Command: az account show
+   Purpose: Verify you're logged in and see current subscription
+   Output shows:
+   - Subscription name: "Azure for Students"
+   - User: vishnuvardhan4414@gmail.com
+   - Subscription ID: 75ae76e5-0693-4653-adaf-32086e8914c0
+
+3. LOGIN TO AZURE (if not logged in)
+   Command: az login
+   Or: az login --use-device-code
+   Purpose: Authenticate with Azure account
+
+4. SET SUBSCRIPTION (if multiple subscriptions)
+   Command: az account set --subscription "Your Subscription Name"
+   Purpose: Select the subscription to use
+
+5. CREATE RESOURCE GROUP
+   Command: az group create --name certproof-rg --location centralindia --tags project=certproof environment=production
+   Purpose: Create a resource group to organize all resources
+   Location: centralindia (Central India)
+
+6. CREATE APP SERVICE PLAN (Free Tier)
+   Command: az appservice plan create --name certproof-plan --resource-group certproof-rg --location centralindia --sku F1 --is-linux
+   Purpose: Create a free tier Linux App Service Plan
+   SKU: F1 (Free tier)
+
+7. CREATE WEB APP
+   Command: az webapp create --name certproof-krpav-1213236 --resource-group certproof-rg --plan certproof-plan --runtime "PYTHON:3.11"
+   Purpose: Create the web application
+   Runtime: Python 3.11
+   Note: App name must be globally unique
+
+8. CONFIGURE APP SETTINGS
+   Command: az webapp config appsettings set --name certproof-krpav-1213236 --resource-group certproof-rg --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true FLASK_ENV=production FLASK_DEBUG=false PORT=8000
+   Purpose: Set environment variables for the application
+
+9. SET SECRET KEY
+   Command: az webapp config appsettings set --name certproof-krpav-1213236 --resource-group certproof-rg --settings SECRET_KEY="your-secret-key-here"
+   Purpose: Set Flask secret key for session management
+   Note: Generate a secure key using: python -c "import secrets; print(secrets.token_hex(32))"
+
+10. SET STARTUP COMMAND
+    Command: az webapp config set --name certproof-krpav-1213236 --resource-group certproof-rg --startup-file "gunicorn --bind=0.0.0.0:8000 --timeout 600 app:app"
+    Purpose: Configure how the app starts (using Gunicorn)
+
+11. DEPLOY CODE TO AZURE
+    Command: az webapp up --name certproof-krpav-1213236 --resource-group certproof-rg --runtime "PYTHON:3.11"
+    Purpose: Package and deploy your code to Azure
+    This command:
+    - Creates a zip file of your project
+    - Uploads it to Azure
+    - Builds the application
+    - Starts the web app
+
+================================================================================
+VERIFICATION COMMANDS
+================================================================================
+
+12. CHECK WEB APP STATUS
+    Command: az webapp show --name certproof-krpav-1213236 --resource-group certproof-rg --query "{state:state, defaultHostName:defaultHostName, httpsOnly:httpsOnly}" -o json
+    Purpose: Check if the app is running and get its URL
+
+13. VIEW APPLICATION LOGS
+    Command: az webapp log tail --name certproof-krpav-1213236 --resource-group certproof-rg
+    Purpose: Stream logs in real-time to see what's happening
+
+14. DOWNLOAD LOGS
+    Command: az webapp log download --name certproof-krpav-1213236 --resource-group certproof-rg
+    Purpose: Download logs for offline analysis
+
+15. OPEN APP IN BROWSER
+    Command: az webapp browse --name certproof-krpav-1213236 --resource-group certproof-rg
+    Purpose: Open the deployed app in your default browser
+
+================================================================================
+DEPLOYMENT DETAILS
+================================================================================
+
+App Name: certproof-krpav-1213236
+App URL: https://certproof-krpav-1213236.azurewebsites.net
+Resource Group: certproof-rg
+Location: centralindia (Central India)
+App Service Plan: certproof-plan (Free F1 tier)
+Runtime: Python 3.11
+Operating System: Linux
+
+================================================================================
+USEFUL MANAGEMENT COMMANDS
+================================================================================
+
+16. LIST ALL WEB APPS
+    Command: az webapp list --resource-group certproof-rg --output table
+    Purpose: See all web apps in the resource group
+
+17. RESTART WEB APP
+    Command: az webapp restart --name certproof-krpav-1213236 --resource-group certproof-rg
+    Purpose: Restart the application
+
+18. STOP WEB APP
+    Command: az webapp stop --name certproof-krpav-1213236 --resource-group certproof-rg
+    Purpose: Stop the application
+
+19. START WEB APP
+    Command: az webapp start --name certproof-krpav-1213236 --resource-group certproof-rg
+    Purpose: Start the application
+
+20. UPDATE APP SETTINGS
+    Command: az webapp config appsettings set --name certproof-krpav-1213236 --resource-group certproof-rg --settings KEY="value"
+    Purpose: Update or add new environment variables
+
+21. VIEW APP SETTINGS
+    Command: az webapp config appsettings list --name certproof-krpav-1213236 --resource-group certproof-rg
+    Purpose: See all configured app settings
+
+22. ENABLE HTTPS ONLY
+    Command: az webapp update --name certproof-krpav-1213236 --resource-group certproof-rg --https-only true
+    Purpose: Force HTTPS connections only
+
+================================================================================
+CLEANUP COMMANDS (Use with caution!)
+================================================================================
+
+23. DELETE WEB APP
+    Command: az webapp delete --name certproof-krpav-1213236 --resource-group certproof-rg
+    Purpose: Delete the web app (keeps resource group)
+
+24. DELETE RESOURCE GROUP (Deletes everything!)
+    Command: az group delete --name certproof-rg --yes --no-wait
+    Purpose: Delete entire resource group and all resources
+    WARNING: This deletes everything in the resource group!
+
+================================================================================
+DEPLOYMENT SCRIPT USED
+================================================================================
+
+We used the automated deployment script:
+- Script: deploy-azure.sh
+- Location: scripts/deploy-azure.sh
+- This script automates steps 1-11 above
+
+To run the script:
+bash scripts/deploy-azure.sh
+
+Or use Azure CLI commands directly (see commands above).
+
+================================================================================
+NOTES
+================================================================================
+
+- All resources are deployed to Central India region (centralindia)
+- Using Free tier (F1) - no cost for App Service Plan
+- App name must be globally unique across all Azure
+- Storage account name was generated but not created in this deployment
+- The deployment took approximately 80 seconds to complete
+- Build process includes installing dependencies from requirements.txt
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Visit your app: https://certproof-krpav-1213236.azurewebsites.net
+2. Test all functionality (upload, verify, generate proof cards)
+3. Monitor logs if any issues occur
+4. Consider setting up custom domain (requires paid App Service plan)
+5. Set up continuous deployment from GitHub (optional)
+
+================================================================================
+END OF COMMANDS LIST
+================================================================================
+

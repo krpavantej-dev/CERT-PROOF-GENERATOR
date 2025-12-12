@@ -1,0 +1,54 @@
+@startuml deployment_flow
+!theme cerulean-outline
+
+title **CertProof - CI/CD Deployment Flow**\n(GitHub Actions → Azure)
+
+|Developer|
+start
+:Push code to\nGitHub main branch;
+
+|GitHub Actions|
+:Trigger workflow\non push event;
+
+fork
+    :Run Python linting\n(flake8);
+fork again
+    :Run unit tests\n(pytest);
+end fork
+
+if (Tests pass?) then (yes)
+    :Build application\npackage;
+    
+    :Login to Azure\nusing Service Principal;
+    
+    fork
+        :Deploy to\nApp Service\n(East US);
+    fork again
+        :Upload static files\nto Blob Storage;
+    end fork
+    
+    :Run health check\n/health endpoint;
+    
+    if (Health OK?) then (yes)
+        :Deployment\nSUCCESS ✓;
+        
+        |Azure|
+        :App Service\nrunning;
+        :Blob Storage\nready;
+        :Table Storage\nready;
+        
+        |User|
+        :Access app at\ncertproof.azurewebsites.net;
+        stop
+    else (no)
+        :Rollback to\nprevious version;
+        :Send alert\nnotification;
+        stop
+    endif
+else (no)
+    :Fail build;
+    :Send notification\nto developer;
+    stop
+endif
+
+@enduml
