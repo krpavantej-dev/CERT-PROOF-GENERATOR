@@ -80,8 +80,8 @@ Anyone can claim certifications on LinkedIn. CertProof generates verifiable proo
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/cert-proof-generator.git
-cd cert-proof-generator
+git clone https://github.com/krpavantej-dev/CERT-PROOF-GENERATOR.git
+cd CERT-PROOF-GENERATOR
 
 # Create virtual environment
 python -m venv venv
@@ -235,8 +235,8 @@ So I built CertProof - a tool that generates verifiable proof cards for certific
 
 Built 100% on Azure Free Tier to prove my AZ-900 is real, not just theory.
 
-Try it: [your-link]
-GitHub: [your-repo]
+Try it: https://certproof-krpav-1213236.azurewebsites.net
+GitHub: https://github.com/krpavantej-dev/CERT-PROOF-GENERATOR
 
 AZ-900 concepts applied:
 ☁️ App Service (PaaS)
